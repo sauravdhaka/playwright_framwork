@@ -10,6 +10,10 @@ const { defineConfig, devices } = require('@playwright/test');
 /**
  * @see https://playwright.dev/docs/test-configuration
  */
+
+const currentDateTime = new Date().toISOString().replace(/[:.]/g, "_").slice(0, -1);
+const outputFolder = `./results/results-${currentDateTime}`;
+
 module.exports = defineConfig({
   testDir: './e2e',
   /* Run tests in files in parallel */
@@ -21,7 +25,7 @@ module.exports = defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html',{open:"never"}],['line'],['allure-playwright']],
+  reporter: [['html',{ outputFolder ,open:"never"}],['line'],['allure-playwright']],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
@@ -38,8 +42,38 @@ module.exports = defineConfig({
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
-    }
+    },
 
+    // {
+    //   name: 'chrome:latest:MacOS Ventura@lambdatest',
+    //   use: {
+    //     viewport: { width: 1920, height: 1080 }
+    //   }
+    // },
+    // {
+    //   name: 'chrome:latest:Windows 11@lambdatest',
+    //   use: {
+    //     viewport: { width: 1280, height: 720 }
+    //   }
+    // },
+    // {
+    //   name: 'MicrosoftEdge:109:MacOS Ventura@lambdatest',
+    //   use: {
+    //     ...devices['iPhone 12 Pro Max']
+    //   }
+    // },
+    // {
+    //   name: 'pw-firefox:latest:Windows 10@lambdatest',
+    //   use: {
+    //     viewport: { width: 1280, height: 720 }
+    //   }
+    // },
+    // {
+    //   name: 'pw-webkit:latest:MacOS Ventura@lambdatest',
+    //   use: {
+    //     viewport: { width: 1920, height: 1080 }
+    //   }
+    // }
 
     /* Test against mobile viewports. */
     // {

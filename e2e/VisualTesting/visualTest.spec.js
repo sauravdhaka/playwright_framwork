@@ -28,7 +28,7 @@ test("signup page visual test case",async({page})=>{
     await expect(page).toHaveScreenshot({maxDiffPixels : 30000})
 })
 
-test("signup page with partial part test case",async({page})=>{
+test("signup page with partial part test case",async({page})=>{                  
     await page.goto("https://magento.softwaretestingboard.com/customer/account/create/")
     await page.waitForTimeout(3000)
     await expect(page).toHaveScreenshot({mask : [page.locator('#form-validate > fieldset.fieldset.create.account')] , maxDiffPixels : 30000})

@@ -274,6 +274,13 @@ git push origin [name of the branch]
 5. your project must include buildspec.yaml file for runing build
 
 
+#### How to Merege differet HTML REPORTS INTO ONE
+
+```
+explore report_merge.js script
+```
+
+#### Executing test on lambda test
 
 
-
+conigure test as they can execute on lambda test .
