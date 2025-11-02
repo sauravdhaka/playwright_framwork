@@ -1,20 +1,22 @@
 {
-  "name": "playwrite-framwork",
+  "name": "playwright_framwork",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {
-    "allure:generate": "npx allure generate ./allure-results -o allure-report --clean",
-    "allure:open": "npx allure open ./allure-report",
-    "test": "npx playwright test || :",
-    "posttest": "npm run allure:generate"
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VaibhavPawar212303/playwright_framwork.git"
   },
+  "keywords": [],
   "author": "",
   "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/VaibhavPawar212303/playwright_framwork/issues"
+  },
+  "homepage": "https://github.com/VaibhavPawar212303/playwright_framwork#readme",
   "devDependencies": {
-    "@playwright/test": "^1.41.2",
-    "@types/node": "^20.11.13",
-    "allure-commandline": "^2.27.0",
-    "allure-playwright": "^2.12.0"
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^24.9.2"
   }
 }
